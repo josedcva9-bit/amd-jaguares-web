@@ -1,0 +1,1915 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AMD JaguareS | Administración Empresarial</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* ============================================================
+           ESTILOS GLOBALES - PALETA EMPRESARIAL MINIMALISTA
+           ============================================================ */
+            :root {
+                /* CAMBIO DE COLORES AQUÍ: De Gamer Oscuro a Empresarial Claro */
+                --color-primary: #b91d47;       /* Rojo AMD más sobrio y elegante */
+                --color-secondary: #ffffff;     /* Blanco para barras y fondos secundarios */
+                --color-accent: #2c3e50;        /* Azul oscuro corporativo (reemplaza al verde neón) */
+                --color-accent-light: #f39c12;  /* Ocre dorado para detalles sutiles */
+                
+                --color-text: #333333;          /* Texto gris oscuro (leible en fondo blanco) */
+                --color-text-dark: #1a1a1a;     /* Texto negro para títulos */
+                --color-text-light: #666666;    /* Texto gris suave para descripciones */
+                
+                --color-bg: #f4f6f8;            /* Fondo gris muy claro (estilo oficina/papel) */
+                --color-card-bg: #ffffff;       /* Tarjetas blancas limpias */
+                --color-border: #e0e0e0;        /* Bordes grises suaves */
+                
+                --transition: all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+                --shadow-soft: 0 4px 20px rgba(0,0,0,0.05); /* Sombra suave elegante */
+            }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Segoe UI', 'Helvetica Neue', Arial, sans-serif; /* Tipografía más limpia */
+            background: var(--color-bg);
+            color: var(--color-text);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* ============================================================
+           TIPOGRAFÍA Y ELEMENTOS BÁSICOS
+           ============================================================ */
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Segoe UI', Arial, sans-serif;
+            letter-spacing: -0.5px; /* Tracking más cerrado es más moderno */
+            color: var(--color-accent); /* Títulos en azul oscuro corporativo */
+        }
+
+        h1 { 
+            font-size: 3.5em; 
+            margin-bottom: 0.3em; 
+            color: var(--color-primary); /* El H1 principal se mantiene rojo AMD */
+            text-shadow: none; /* Quitamos sombras de texto estilo gamer */
+            font-weight: 800;
+        }
+        
+        h2 { font-size: 2.2em; margin-bottom: 0.5em; color: var(--color-accent); border-bottom: none; }
+        h3 { font-size: 1.6em; margin-bottom: 0.3em; color: var(--color-text-dark); }
+        h4 { font-size: 1.3em; color: var(--color-primary); }
+        h5 { font-size: 1.1em; color: var(--color-text); font-weight: 600; }
+
+        a {
+            color: var(--color-primary);
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        a:hover {
+            color: var(--color-accent);
+            text-decoration: none;
+        }
+
+        button {
+            background: var(--color-primary);
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            font-size: 1.05em;
+            border-radius: 4px; /* Bordes menos redondeados = más serio */
+            cursor: pointer;
+            font-weight: 600;
+            transition: var(--transition);
+            box-shadow: 0 4px 6px rgba(185, 29, 71, 0.2);
+        }
+
+        button:hover {
+            background: var(--color-accent);
+            color: white;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 12px rgba(44, 62, 80, 0.15);
+        }
+
+        /* ============================================================
+           HEADER Y NAVEGACIÓN
+           ============================================================ */
+        header {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            background: rgba(255, 255, 255, 0.95); /* Blanco translúcido */
+            backdrop-filter: blur(10px);
+            box-shadow: 0 2px 15px rgba(0,0,0,0.05); /* Sombra muy sutil */
+            padding: 0.8em 0;
+            border-bottom: 1px solid var(--color-border);
+        }
+
+        .navbar {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 2em;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .logo-brand {
+            display: flex;
+            align-items: center;
+            gap: 1em;
+            font-size: 2.9em;
+            font-weight: bold;
+            color: var(--color-primary);
+        }
+
+        .logo-brand img {
+            height: 130px; /* Logo un poco más discreto */
+            border-radius: 0; /* Sin bordes redondeados forzados */
+            background: transparent;
+            padding: 0;
+            box-shadow: none;
+        }
+
+        .logo-brand span {
+            /* Texto sólido, no gradiente, para más seriedad */
+            background: none; 
+            -webkit-text-fill-color: var(--color-accent);
+            color: var(--color-accent);
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 0.5em;
+            flex-wrap: wrap;
+        }
+
+        nav a {
+            display: block;
+            padding: 0.8em 1.2em;
+            color: var(--color-text-light); /* Enlaces gris suave */
+            border-radius: 4px;
+            transition: var(--transition);
+            font-weight: 600;
+        }
+
+        nav a:hover {
+            background: rgba(185, 29, 71, 0.05); /* Fondo rojo muy muy suave al pasar mouse */
+            color: var(--color-primary);
+            text-decoration: none;
+        }
+
+        .menu-toggle {
+            display: none;
+            background: none;
+            border: none;
+            color: var(--color-primary);
+            font-size: 2em;
+            cursor: pointer;
+        }
+
+        @media (max-width: 1024px) {
+            nav ul {
+                display: none;
+                position: absolute;
+                top: 70px;
+                left: 0;
+                width: 100%;
+                background: white;
+                flex-direction: column;
+                gap: 0;
+                border-top: 2px solid var(--color-primary);
+                box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+            }
+
+            nav ul.active {
+                display: flex;
+            }
+
+            .menu-toggle {
+                display: block;
+            }
+        }
+
+        /* ============================================================
+           SECCIÓN HOME / PORTADA
+           ============================================================ */
+        .hero {
+            min-height: 90vh;
+            /* Gradiente elegante Gris-Blanco */
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            /* Círculos decorativos sutiles en lugar de brillantes */
+            background: radial-gradient(circle, rgba(185, 29, 71, 0.05) 0%, transparent 70%);
+        }
+
+        .hero::after {
+            background: radial-gradient(circle, rgba(44, 62, 80, 0.05) 0%, transparent 70%);
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(20px); } /* Flotación más suave */
+        }
+
+        .hero-content {
+            text-align: center;
+            z-index: 10;
+            animation: slideInUp 1s ease-out;
+            max-width: 800px;
+        }
+
+        /* Mantengo tus animaciones */
+        @keyframes slideInUp { from { opacity: 0; transform: translateY(50px); } to { opacity: 1; transform: translateY(0); } }
+        @keyframes slideInDown { from { opacity: 0; transform: translateY(-50px); } to { opacity: 1; transform: translateY(0); } }
+
+        .hero h1 {
+            font-size: 4em;
+            margin-bottom: 0.3em;
+            color: var(--color-primary);
+            animation: slideInDown 0.8s ease-out;
+        }
+
+        .hero p {
+            font-size: 1.5em;
+            margin: 0.5em 0;
+            color: var(--color-text-dark);
+            font-weight: 500;
+        }
+
+        .hero-subtitle {
+            font-size: 1.2em;
+            color: var(--color-text-light);
+            margin: 1em 0 2em;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 1em;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn-primary {
+            background: var(--color-primary);
+            color: white;
+            box-shadow: 0 4px 10px rgba(185, 29, 71, 0.3);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: var(--color-text-dark);
+            border: 2px solid var(--color-text-dark);
+            padding: 10px 28px;
+            border-radius: 4px;
+            font-weight: 600;
+        }
+
+        .btn-secondary:hover {
+            background: var(--color-text-dark);
+            color: white;
+        }
+
+        /* ============================================================
+           SECCIONES GENERALES
+           ============================================================ */
+        section {
+            padding: 5em 2em;
+            max-width: 1400px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 5;
+        }
+
+        .section-bg-light {
+            background: #ffffff; /* Blanco puro */
+        }
+
+        .section-bg-dark {
+            background: #f4f6f8; /* Gris muy claro para alternar */
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 3em;
+            padding-bottom: 1em;
+            border-bottom: none;
+            position: relative;
+        }
+        
+        /* Línea elegante debajo del título */
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 60px;
+            height: 4px;
+            background: var(--color-primary);
+            margin: 15px auto 0;
+            border-radius: 2px;
+        }
+
+        .section-title h2 {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5em;
+            color: var(--color-accent);
+        }
+
+        .section-title i {
+            color: var(--color-primary);
+            font-size: 1em;
+        }
+
+        /* ============================================================
+           TARJETAS Y GRILLAS (Minimalistas)
+           ============================================================ */
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2.5em;
+            margin: 2em 0;
+        }
+
+        .card {
+            background: var(--color-card-bg);
+            border-radius: 8px; /* Radio más pequeño */
+            padding: 2.5em;
+            border: 1px solid var(--color-border);
+            border-left: 5px solid var(--color-primary);
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+            box-shadow: var(--shadow-soft);
+        }
+
+        .card::before {
+            display: none; /* Quitamos el efecto neón de fondo */
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.1);
+            border-color: var(--color-border);
+        }
+
+        .card h3 {
+            position: relative;
+            z-index: 2;
+            margin-bottom: 1em;
+            color: var(--color-accent);
+        }
+
+        .card p {
+            position: relative;
+            z-index: 2;
+            color: var(--color-text-light); /* Gris suave */
+            line-height: 1.8;
+        }
+
+        /* ============================================================
+           SECCIÓN PLANEACIÓN Y CONTROL
+           ============================================================ */
+        .values-list {
+            list-style: none;
+            padding: 1em 0;
+        }
+
+        .values-list li {
+            padding: 1em;
+            margin: 0.5em 0;
+            background: #f8f9fa; /* Fondo muy claro para items */
+            border-left: 3px solid var(--color-primary);
+            border-radius: 0 4px 4px 0;
+            display: flex;
+            align-items: center;
+            gap: 1em;
+            color: var(--color-text);
+        }
+
+        .values-list i {
+            color: var(--color-primary);
+            font-size: 1.2em;
+            min-width: 30px;
+        }
+
+        .kpi-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2em;
+            margin: 2em 0;
+        }
+
+        .kpi-card {
+            background: white;
+            padding: 2.5em;
+            border-radius: 8px;
+            text-align: center;
+            color: var(--color-text);
+            box-shadow: var(--shadow-soft);
+            border: 1px solid var(--color-border);
+            transition: var(--transition);
+        }
+
+        .kpi-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        }
+        
+        .kpi-card i {
+            color: var(--color-primary);
+            font-size: 2em;
+            margin-bottom: 0.5em;
+        }
+
+        .kpi-value {
+            font-size: 2.5em;
+            font-weight: bold;
+            color: var(--color-accent);
+            margin: 0.2em 0;
+        }
+
+        .kpi-label {
+            font-size: 0.9em;
+            color: var(--color-text-light);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* ============================================================
+           SECCIÓN ORGANIZACIÓN
+           ============================================================ */
+        .org-container {
+            display: flex;
+            gap: 3em;
+            flex-wrap: wrap;
+            margin: 2em 0;
+        }
+
+        .org-text {
+            flex: 1;
+            min-width: 300px;
+            background: white; /* Asegurar fondo blanco */
+        }
+
+        .org-chart {
+            flex: 1;
+            min-width: 300px;
+        }
+
+        .hierarchy {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5em;
+        }
+
+        .org-level {
+            text-align: center;
+        }
+
+        .org-box {
+            background: white;
+            color: var(--color-accent);
+            padding: 1em 2em;
+            border-radius: 50px; /* Estilo 'Píldora' corporativa */
+            font-weight: 600;
+            margin: 0.5em;
+            display: inline-block;
+            cursor: pointer;
+            transition: var(--transition);
+            position: relative;
+            border: 1px solid var(--color-border);
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+        }
+
+        .org-box:hover {
+            background: var(--color-primary);
+            color: white;
+            border-color: var(--color-primary);
+            transform: translateY(-2px);
+        }
+
+        .org-box.tooltip {
+            position: relative;
+        }
+
+        .tooltip-text {
+            visibility: hidden;
+            width: 220px;
+            background: var(--color-accent);
+            color: white;
+            text-align: center;
+            border-radius: 6px;
+            padding: 1em;
+            position: absolute;
+            z-index: 1;
+            bottom: 130%;
+            left: 50%;
+            margin-left: -110px;
+            opacity: 0;
+            transition: var(--transition);
+            font-size: 0.85em;
+            font-weight: normal;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+        
+        /* Triangulito del tooltip */
+        .tooltip-text::after {
+            content: "";
+            position: absolute;
+            top: 100%;
+            left: 50%;
+            margin-left: -5px;
+            border-width: 5px;
+            border-style: solid;
+            border-color: var(--color-accent) transparent transparent transparent;
+        }
+
+        .org-box.tooltip:hover .tooltip-text {
+            visibility: visible;
+            opacity: 1;
+        }
+
+        .hierarchy-line {
+            height: 2px;
+            background: #e0e0e0;
+            margin: 0.5em 0;
+            width: 50%;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* ============================================================
+           SECCIÓN DE ÁREAS FUNCIONALES
+           ============================================================ */
+        .areas-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2em;
+            margin: 2em 0;
+        }
+
+        .area-card {
+            background: white;
+            border: 1px solid var(--color-border);
+            border-radius: 8px;
+            padding: 2.5em 2em;
+            text-align: center;
+            cursor: pointer;
+            transition: var(--transition);
+            box-shadow: var(--shadow-soft);
+        }
+
+        .area-card:hover {
+            border-color: var(--color-primary);
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+        }
+
+        .area-icon {
+            font-size: 2.5em;
+            color: var(--color-secondary); /* En este caso es blanco, no se verá bien. Usemos Primary o Accent */
+            color: var(--color-primary);
+            margin-bottom: 0.8em;
+        }
+        
+        .area-card h4 {
+            color: var(--color-accent);
+            margin-bottom: 0.5em;
+        }
+        
+        .area-card p {
+            color: var(--color-text-light);
+            font-size: 0.9em;
+        }
+
+        /* ============================================================
+           MODALES Y POPUPS
+           ============================================================ */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 2000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(44, 62, 80, 0.8); /* Fondo oscuro elegante */
+            backdrop-filter: blur(5px);
+            animation: fadeIn 0.3s;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .modal-content {
+            background: white;
+            margin: 5% auto;
+            padding: 3em;
+            border: none;
+            border-radius: 8px;
+            width: 90%;
+            max-width: 600px;
+            max-height: 80vh;
+            overflow-y: auto;
+            animation: slideInUp 0.3s;
+            box-shadow: 0 25px 50px -12px rgba(0,0,0,0.25);
+            color: var(--color-text);
+        }
+        
+        .modal-content h2 {
+            color: var(--color-primary);
+            margin-bottom: 1em;
+        }
+
+        .close-btn {
+            color: #999;
+            float: right;
+            font-size: 2em;
+            font-weight: normal;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .close-btn:hover {
+            color: var(--color-primary);
+        }
+
+        /* ============================================================
+           SECCIÓN DIRECCIÓN Y LIDERAZGO
+           ============================================================ */
+        .leadership-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2em;
+            margin: 2em 0;
+        }
+
+        .leadership-card {
+            background: white;
+            border: 1px solid var(--color-border);
+            border-radius: 8px;
+            padding: 2em;
+            transition: var(--transition);
+            box-shadow: var(--shadow-soft);
+        }
+
+        .leadership-card:hover {
+            border-color: var(--color-primary);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        }
+        
+        .leadership-card h4 {
+            color: var(--color-accent);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        /* ============================================================
+           SECCIÓN ANÁLISIS FODA
+           ============================================================ */
+        .foda-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2em;
+            margin: 2em 0;
+        }
+
+        .foda-card {
+            border-radius: 8px;
+            padding: 2em;
+            color: var(--color-text);
+            transition: var(--transition);
+            border: 1px solid var(--color-border);
+            background: white;
+            box-shadow: var(--shadow-soft);
+            border-top: 5px solid; /* Cambio de borde izquierdo a superior para estilo tarjeta */
+        }
+        
+        /* Colores FODA Específicos */
+        .foda-f { border-top-color: #27ae60; } /* Verde */
+        .foda-o { border-top-color: #2980b9; } /* Azul */
+        .foda-d { border-top-color: #c0392b; } /* Rojo */
+        .foda-a { border-top-color: #f39c12; } /* Amarillo */
+
+        .foda-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .foda-card h4 {
+            margin-bottom: 1em;
+            font-size: 1.4em;
+            color: var(--color-text-dark);
+            font-weight: 700;
+        }
+
+        .foda-card ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .foda-card li {
+            padding: 0.8em 0;
+            display: flex;
+            align-items: flex-start;
+            gap: 0.8em;
+            border-bottom: 1px dashed #eee;
+            font-size: 0.95em;
+        }
+        
+        .foda-card li:last-child { border-bottom: none; }
+
+        .foda-card i {
+            font-size: 1.1em;
+            margin-top: 3px;
+        }
+        /* Color de iconos según tarjeta */
+        .foda-f i { color: #27ae60; }
+        .foda-o i { color: #2980b9; }
+        .foda-d i { color: #c0392b; }
+        .foda-a i { color: #f39c12; }
+
+        /* ============================================================
+           SECCIÓN CONTROL / KPIs DASHBOARD
+           ============================================================ */
+        .dashboard {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2em;
+            margin: 2em 0;
+        }
+
+        .chart-container {
+            background: white;
+            border-radius: 8px;
+            padding: 2em;
+            border: 1px solid var(--color-border);
+            box-shadow: var(--shadow-soft);
+            position: relative;
+            height: 400px;
+        }
+
+        .chart-container h4 {
+            margin-bottom: 1.5em;
+            text-align: center;
+            color: var(--color-text-light);
+            text-transform: uppercase;
+            font-size: 0.9em;
+            letter-spacing: 1px;
+        }
+
+        .kpi-metric {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5em;
+            margin: 2em 0;
+        }
+
+        .metric-box {
+            background: white;
+            border: 1px solid var(--color-border);
+            border-radius: 8px;
+            padding: 1.5em;
+            text-align: center;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.02);
+        }
+
+        .metric-box h5 {
+            color: var(--color-text-light);
+            margin-bottom: 0.5em;
+            font-weight: 600;
+        }
+
+        .metric-value {
+            font-size: 2em;
+            font-weight: 800;
+            color: var(--color-accent);
+            margin: 0.2em 0;
+        }
+
+        .metric-change {
+            font-size: 0.9em;
+            color: #27ae60; /* Verde éxito */
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.3em;
+            font-weight: 600;
+        }
+
+        /* ============================================================
+           SECCIÓN GALERÍA
+           ============================================================ */
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5em;
+            margin: 2em 0;
+        }
+
+        .gallery-item {
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: var(--shadow-soft);
+            cursor: pointer;
+            transition: var(--transition);
+            position: relative;
+            aspect-ratio: 1;
+        }
+
+        .gallery-item:hover {
+            transform: scale(1.02);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.15);
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .gallery-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(185, 29, 71, 0.8); /* Rojo AMD transparente */
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transition: var(--transition);
+        }
+
+        .gallery-item:hover .gallery-overlay {
+            opacity: 1;
+        }
+
+        .gallery-overlay i {
+            font-size: 3em;
+            color: white;
+        }
+
+        /* ============================================================
+           TABLA DE DESCRIPCIÓN DE PUESTOS
+           ============================================================ */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 2em 0;
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: var(--shadow-soft);
+            border: 1px solid var(--color-border);
+        }
+
+        th {
+            background: var(--color-accent);
+            color: white;
+            padding: 1.2em;
+            text-align: left;
+            font-weight: 600;
+            font-size: 0.9em;
+            text-transform: uppercase;
+        }
+
+        td {
+            padding: 1.2em;
+            border-bottom: 1px solid #eee;
+            color: var(--color-text);
+        }
+
+        tr:last-child td { border-bottom: none; }
+
+        tr:hover {
+            background: #f8f9fa;
+        }
+
+        /* ============================================================
+           SECCIÓN EQUIPO / CRÉDITOS
+           ============================================================ */
+        .team-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2em;
+            margin: 2em 0;
+        }
+
+        .team-member {
+            background: white;
+            border: 1px solid var(--color-border);
+            border-radius: 8px;
+            padding: 2em;
+            text-align: center;
+            transition: var(--transition);
+            box-shadow: var(--shadow-soft);
+        }
+
+        .team-member:hover {
+            border-color: var(--color-primary);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+            transform: translateY(-5px);
+        }
+
+        .member-avatar {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            background: var(--color-accent);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1em;
+            font-size: 1.8em;
+            font-weight: bold;
+        }
+
+        .member-name {
+            font-size: 1.1em;
+            font-weight: bold;
+            margin-bottom: 0.3em;
+            color: var(--color-text-dark);
+        }
+
+        .member-role {
+            color: var(--color-primary);
+            font-size: 0.9em;
+            margin-bottom: 0.8em;
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+
+        .member-info {
+            font-size: 0.85em;
+            color: var(--color-text-light);
+        }
+
+        /* ============================================================
+           FOOTER
+           ============================================================ */
+        footer {
+            background: var(--color-accent); /* Azul oscuro solido */
+            color: white;
+            padding: 4em 0;
+            text-align: center;
+            border-top: none;
+            margin-top: 4em;
+        }
+
+        .footer-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .footer-section {
+            margin: 1.5em 0;
+        }
+
+        .footer-section h4 {
+            color: white;
+            margin-bottom: 0.8em;
+            opacity: 0.9;
+        }
+        
+        .footer-section p {
+            color: #bdc3c7; /* Gris claro */
+        }
+
+        /* ============================================================
+           TABS Y ELEMENTOS DINÁMICOS
+           ============================================================ */
+        .tabs {
+            display: flex;
+            gap: 0;
+            border-bottom: 1px solid var(--color-border);
+            margin: 2em 0;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .tab-btn {
+            background: transparent;
+            color: var(--color-text-light);
+            border: none;
+            padding: 1em 2em;
+            font-size: 1em;
+            cursor: pointer;
+            transition: var(--transition);
+            border-radius: 0;
+            border-bottom: 3px solid transparent;
+            box-shadow: none;
+        }
+
+        .tab-btn.active {
+            color: var(--color-primary);
+            border-bottom-color: var(--color-primary);
+            background: transparent;
+        }
+
+        .tab-btn:hover {
+            color: var(--color-primary);
+            background: #f8f9fa;
+        }
+
+        .tab-content {
+            display: none;
+            animation: fadeIn 0.5s;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        /* ============================================================
+           ELEMENTOS DE PROGRESO Y ANIMACIÓN
+           ============================================================ */
+        .progress-bar {
+            width: 100%;
+            height: 12px;
+            background: #e9ecef;
+            border-radius: 6px;
+            overflow: hidden;
+            margin: 1em 0;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: var(--color-primary);
+            display: flex;
+            align-items: center;
+            justify-content: flex-end; /* Texto a la derecha */
+            padding-right: 10px;
+            color: white;
+            font-weight: bold;
+            font-size: 0.75em;
+            transition: width 1s ease;
+        }
+
+        /* ============================================================
+           RESPONSIVE DESIGN
+           ============================================================ */
+        @media (max-width: 768px) {
+            h1 { font-size: 2.2em; }
+            h2 { font-size: 1.8em; }
+            section { padding: 3em 1em; }
+            .org-container { flex-direction: column; gap: 2em; }
+            .kpi-metric { grid-template-columns: 1fr; }
+            .hero-buttons { flex-direction: column; align-items: center; width: 100%; }
+            .btn-primary, .btn-secondary { width: 100%; max-width: 300px; text-align: center;}
+            .cards-grid { grid-template-columns: 1fr; }
+        }
+
+        @media (max-width: 480px) {
+            h1 { font-size: 1.8em; }
+            button { padding: 10px 20px; font-size: 0.9em; }
+            section { padding: 2em 1em; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="navbar">
+            <div class="logo-brand">
+                <img src="img/logo-tecno.png" alt="Logo TecNológico">
+
+                <span>AMD Jaguares</span>
+            </div>
+            <nav>
+                <ul id="navMenu">
+                    <li><a href="#home" class="nav-link">Inicio</a></li>
+                    <li><a href="#planeacion" class="nav-link">Planeación</a></li>
+                    <li><a href="#organizacion" class="nav-link">Organización</a></li>
+                    <li><a href="#direccion" class="nav-link">Dirección</a></li>
+                    <li><a href="#control" class="nav-link">Control</a></li>
+                    <li><a href="#galeria" class="nav-link">Galería</a></li>
+                    <li><a href="#creditos" class="nav-link">Créditos</a></li>
+                </ul>
+            </nav>
+            <button class="menu-toggle" id="menuToggle"><i class="fas fa-bars"></i></button>
+        </div>
+    </header>
+
+    <section id="home" class="hero">
+        <div class="hero-content">
+            <h1>AMD Jaguares</h1>
+            <p>Administración Empresarial Moderna</p>
+            <div class="hero-subtitle">Proceso Administrativo: Planeación • Organización • Dirección • Control</div>
+            <div class="hero-buttons">
+                <a href="#planeacion" class="btn-primary" style="display: inline-block; padding: 12px 30px; background: var(--color-primary); border-radius: 4px; color: white; font-weight: bold; text-decoration: none;">Explorar</a>
+                <button class="btn-secondary">Descargar Proyecto</button>
+            </div>
+        </div>
+    </section>
+
+    <section id="planeacion" class="section-bg-light">
+        <div class="section-title">
+            <h2><i class="fas fa-compass"></i> Planeación y Control Estratégico</h2>
+        </div>
+
+        <div class="cards-grid">
+            <div class="card">
+                <h3><i class="fas fa-bullseye"></i> Misión</h3>
+                <p>Impulsar la innovación tecnológica mediante productos de alto rendimiento y eficiencia energética, generando valor sostenible para clientes, empleados y la sociedad.</p>
+            </div>
+            <div class="card">
+                <h3><i class="fas fa-star"></i> Visión</h3>
+                <p>Ser el líder global en diseño de semiconductores de alto rendimiento, reconocidos por excelencia, innovación y compromiso con la sostenibilidad.</p>
+            </div>
+            <div class="card">
+                <h3><i class="fas fa-heart"></i> Valores Empresariales</h3>
+                <ul class="values-list">
+                    <li><i class="fas fa-flask"></i> Innovación Continua</li>
+                    <li><i class="fas fa-handshake"></i> Colaboración Global</li>
+                    <li><i class="fas fa-leaf"></i> Sostenibilidad</li>
+                    <li><i class="fas fa-shield-alt"></i> Integridad y Ética</li>
+                </ul>
+            </div>
+        </div>
+
+        <div style="margin-top: 3em;">
+            <h3 style="text-align: center; margin-bottom: 1.5em;">Objetivos Estratégicos 2025-2027</h3>
+            <div style="display: grid; gap: 1.5em;">
+                <div>
+                    <div style="display: flex; justify-content: space-between; margin-bottom: 0.5em; color: var(--color-text);">
+                        <span>Lanzar Zen 6 y captar 28% mercado CPU</span>
+                        <span style="color: var(--color-primary); font-weight: bold;">85%</span>
+                    </div>
+                    <div class="progress-bar">
+                        <div class="progress-fill" style="width: 85%;"></div>
+                    </div>
+                </div>
+                <div>
+                    <div style="display: flex; justify-content: space-between; margin-bottom: 0.5em; color: var(--color-text);">
+                        <span>Expandir cuota Data Center IA al 40%</span>
+                        <span style="color: var(--color-primary); font-weight: bold;">70%</span>
+                    </div>
+                    <div class="progress-bar">
+                        <div class="progress-fill" style="width: 70%;"></div>
+                    </div>
+                </div>
+                <div>
+                    <div style="display: flex; justify-content: space-between; margin-bottom: 0.5em; color: var(--color-text);">
+                        <span>Alcanzar neutralidad de carbono</span>
+                        <span style="color: var(--color-primary); font-weight: bold;">60%</span>
+                    </div>
+                    <div class="progress-bar">
+                        <div class="progress-fill" style="width: 60%;"></div>
+                    </div>
+                </div>
+                <div>
+                    <div style="display: flex; justify-content: space-between; margin-bottom: 0.5em; color: var(--color-text);">
+                        <span>Ingresos por IA +45% anual</span>
+                        <span style="color: var(--color-primary); font-weight: bold;">55%</span>
+                    </div>
+                    <div class="progress-bar">
+                        <div class="progress-fill" style="width: 55%;"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div style="margin-top: 3em;">
+            <h3 style="text-align: center; margin-bottom: 1.5em;">Indicadores Clave de Desempeño (KPIs)</h3>
+            <div class="kpi-container">
+                <div class="kpi-card">
+                    <i class="fas fa-chart-line"></i>
+                    <div class="kpi-value">$23.6B</div>
+                    <div class="kpi-label">Ingresos Anuales</div>
+                </div>
+                <div class="kpi-card">
+                    <i class="fas fa-users"></i>
+                    <div class="kpi-value">25K+</div>
+                    <div class="kpi-label">Empleados Globales</div>
+                </div>
+                <div class="kpi-card">
+                    <i class="fas fa-microchip"></i>
+                    <div class="kpi-value">24.6%</div>
+                    <div class="kpi-label">Cuota Mercado CPU</div>
+                </div>
+                <div class="kpi-card">
+                    <i class="fas fa-rocket"></i>
+                    <div class="kpi-value">+38%</div>
+                    <div class="kpi-label">Crecimiento IA YoY</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="organizacion" class="section-bg-dark">
+        <div class="section-title">
+            <h2><i class="fas fa-network-wired"></i> Organización y Estructura</h2>
+        </div>
+
+        <div class="org-container">
+            <div class="org-text card">
+                <h3>Estructura Organizacional</h3>
+                <p style="margin-bottom: 1em;">AMD JaguareS mantiene una estructura matricial que combina especialización funcional con responsabilidad por líneas de producto.</p>
+                <h4>Niveles Jerárquicos</h4>
+                <ul class="values-list">
+                    <li><i class="fas fa-crown"></i> <strong>CEO:</strong> Dirección estratégica global</li>
+                    <li><i class="fas fa-cog"></i> <strong>VPs (Dirección):</strong> I+D, Operaciones, Finanzas, Marketing</li>
+                    <li><i class="fas fa-sitemap"></i> <strong>Directores/Gerentes:</strong> Departamentos especializados</li>
+                    <li><i class="fas fa-users"></i> <strong>Personal Ejecutor:</strong> Ingenieros, especialistas, administrativos</li>
+                </ul>
+            </div>
+
+            <div class="org-chart">
+                <h3 style="text-align: center; margin-bottom: 1.5em;">Organigrama Interactivo</h3>
+                <div class="hierarchy">
+                    <div class="org-level">
+                        <div class="org-box tooltip">
+                            CEO - Lisa Su
+                            <span class="tooltip-text">Visión global, decisiones estratégicas, alianzas externas</span>
+                        </div>
+                    </div>
+                    <div class="hierarchy-line"></div>
+                    <div class="org-level" style="display: flex; justify-content: center; gap: 1em; flex-wrap: wrap;">
+                        <div class="org-box tooltip">
+                            VP I+D
+                            <span class="tooltip-text">Innovación, arquitectura, R&D</span>
+                        </div>
+                        <div class="org-box tooltip">
+                            VP Operaciones
+                            <span class="tooltip-text">Supply chain, manufactura, calidad</span>
+                        </div>
+                        <div class="org-box tooltip">
+                            VP Finanzas
+                            <span class="tooltip-text">Presupuestos, inversión, ROI</span>
+                        </div>
+                        <div class="org-box tooltip">
+                            VP Marketing
+                            <span class="tooltip-text">Ventas, branding, comunicación</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div style="margin-top: 3em;">
+            <h3 style="text-align: center; margin-bottom: 1.5em;">Áreas Funcionales</h3>
+            <div class="areas-grid">
+                <div class="area-card" onclick="openAreaModal('id_area')">
+                    <div class="area-icon"><i class="fas fa-flask-vial"></i></div>
+                    <h4>I+D & Innovación</h4>
+                    <p>Diseño de arquitecturas, validación, nuevas tecnologías</p>
+                </div>
+                <div class="area-card" onclick="openAreaModal('ops_area')">
+                    <div class="area-icon"><i class="fas fa-industry"></i></div>
+                    <h4>Operaciones</h4>
+                    <p>Manufactura con TSMC, logística, supply chain</p>
+                </div>
+                <div class="area-card" onclick="openAreaModal('fin_area')">
+                    <div class="area-icon"><i class="fas fa-chart-bar"></i></div>
+                    <h4>Finanzas</h4>
+                    <p>Presupuestos, inversión, reportes, análisis financiero</p>
+                </div>
+                <div class="area-card" onclick="openAreaModal('mrkt_area')">
+                    <div class="area-icon"><i class="fas fa-bullhorn"></i></div>
+                    <h4>Marketing & Ventas</h4>
+                    <p>Posicionamiento, canales, clientes, branding</p>
+                </div>
+                <div class="area-card" onclick="openAreaModal('rh_area')">
+                    <div class="area-icon"><i class="fas fa-handshake"></i></div>
+                    <h4>Recursos Humanos</h4>
+                    <p>Talento, cultura, capacitación, bienestar</p>
+                </div>
+                <div class="area-card" onclick="openAreaModal('legal_area')">
+                    <div class="area-icon"><i class="fas fa-gavel"></i></div>
+                    <h4>Legal & Compliance</h4>
+                    <p>Regulación, contratos, ética, sostenibilidad</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="direccion" class="section-bg-light">
+        <div class="section-title">
+            <h2><i class="fas fa-compass"></i> Dirección, Liderazgo y Recursos Humanos</h2>
+        </div>
+
+        <div class="tabs">
+            <button class="tab-btn active" onclick="openTab(event, 'liderazgo')">Estilo de Liderazgo</button>
+            <button class="tab-btn" onclick="openTab(event, 'puestos')">Descripción de Puestos</button>
+            <button class="tab-btn" onclick="openTab(event, 'procedimientos')">Manual de Procedimientos</button>
+        </div>
+
+        <div id="liderazgo" class="tab-content active">
+            <h3>Liderazgo Transformacional</h3>
+            <p>AMD JaguareS adopta un modelo de <strong>liderazgo transformacional</strong>, caracterizado por:</p>
+            <div class="leadership-grid">
+                <div class="leadership-card">
+                    <h4><i class="fas fa-lightbulb"></i> Inspiración y Visión</h4>
+                    <p>Los líderes comunican una visión clara y motivadora que inspira a los equipos a alcanzar metas extraordinarias.</p>
+                </div>
+                <div class="leadership-card">
+                    <h4><i class="fas fa-brain"></i> Estimulación Intelectual</h4>
+                    <p>Se fomenta la innovación, el cuestionamiento constructivo y el pensamiento crítico en todos los niveles.</p>
+                </div>
+                <div class="leadership-card">
+                    <h4><i class="fas fa-heart"></i> Consideración Individual</h4>
+                    <p>Atención personalizada al desarrollo de cada colaborador, reconocimiento de logros y coaching continuo.</p>
+                </div>
+                <div class="leadership-card">
+                    <h4><i class="fas fa-medal"></i> Influencia Idealizada</h4>
+                    <p>Los líderes actúan como modelos de rol, demostrando ética, integridad y compromiso con la misión.</p>
+                </div>
+            </div>
+        </div>
+
+        <div id="puestos" class="tab-content">
+            <h3>Descripción de Puestos Clave</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Puesto</th>
+                        <th>Responsabilidades</th>
+                        <th>Perfil Requerido</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>CEO</strong></td>
+                        <td>Dirección estratégica global, decisiones corporativas, relaciones externas</td>
+                        <td>MBA, 20+ años experiencia directiva, visión global</td>
+                    </tr>
+                    <tr>
+                        <td><strong>VP I+D</strong></td>
+                        <td>Supervisión de arquitectura, innovación, validación tecnológica</td>
+                        <td>PhD Ingeniería, 15+ años en semiconductores</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Director de Manufactura</strong></td>
+                        <td>Gestión de producción, calidad, alianzas con foundries</td>
+                        <td>Ingeniería Industrial, experiencia supply chain</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Gerente de Marketing</strong></td>
+                        <td>Posicionamiento de marca, campañas, análisis competitivo</td>
+                        <td>Marketing/Administración, experiencia en tech</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Arquitecto Senior</strong></td>
+                        <td>Diseño de CPUs/GPUs, especificaciones, optimización</td>
+                        <td>Ingeniería Electrónica, especialista en arquitectura</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div id="procedimientos" class="tab-content">
+            <h3>Manual de Procedimientos: Proceso de Lanzamiento de Nuevo Producto</h3>
+            <div style="display: grid; gap: 1.5em;">
+                <div style="background: var(--color-card-bg); padding: 1.5em; border-radius: 8px; border-left: 5px solid var(--color-primary); border: 1px solid var(--color-border); border-left-width: 5px;">
+                    <h4 style="color: var(--color-primary); margin-bottom: 1em;"><i class="fas fa-check-circle"></i> Fase 1: Concepto y Aprobación</h4>
+                    <ul style="margin-left: 2em; color: var(--color-text);">
+                        <li>Equipo I+D propone especificaciones técnicas</li>
+                        <li>Análisis de mercado y demanda potencial</li>
+                        <li>Presentación al comité ejecutivo</li>
+                        <li>Aprobación con asignación de presupuesto</li>
+                        <li><strong>Responsable:</strong> VP I+D + CFO</li>
+                    </ul>
+                </div>
+                <div style="background: var(--color-card-bg); padding: 1.5em; border-radius: 8px; border-left: 5px solid var(--color-accent); border: 1px solid var(--color-border); border-left-width: 5px;">
+                    <h4 style="color: var(--color-accent); margin-bottom: 1em;"><i class="fas fa-cog"></i> Fase 2: Diseño y Validación</h4>
+                    <ul style="margin-left: 2em; color: var(--color-text);">
+                        <li>Equipo de arquitectos diseña la solución</li>
+                        <li>Simulación y validación mediante software CAD</li>
+                        <li>Revisión técnica y retroalimentación</li>
+                        <li>Congelamiento de especificaciones</li>
+                        <li><strong>Responsable:</strong> Director de Ingeniería</li>
+                    </ul>
+                </div>
+                <div style="background: var(--color-card-bg); padding: 1.5em; border-radius: 8px; border-left: 5px solid var(--color-accent-light); border: 1px solid var(--color-border); border-left-width: 5px;">
+                    <h4 style="color: var(--color-accent-light); margin-bottom: 1em;"><i class="fas fa-flag"></i> Fase 3: Manufactura y Lanzamiento</h4>
+                    <ul style="margin-left: 2em; color: var(--color-text);">
+                        <li>Coordinación con TSMC para producción</li>
+                        <li>Testing y quality assurance</li>
+                        <li>Campaña de marketing y comunicación</li>
+                        <li>Lanzamiento global coordinado</li>
+                        <li><strong>Responsable:</strong> VP Operaciones + VP Marketing</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section-bg-dark">
+        <div class="section-title">
+            <h2><i class="fas fa-balance-scale"></i> Análisis FODA</h2>
+        </div>
+
+        <div class="foda-grid">
+            <div class="foda-card foda-f">
+                <h4><i class="fas fa-star"></i> Fortalezas</h4>
+                <ul>
+                    <li><i class="fas fa-check"></i> Innovación tecnológica continua</li>
+                    <li><i class="fas fa-check"></i> Alianza estratégica con TSMC</li>
+                    <li><i class="fas fa-check"></i> Liderazgo transformacional (CEO)</li>
+                    <li><i class="fas fa-check"></i> Portafolio diversificado de productos</li>
+                    <li><i class="fas fa-check"></i> Arquitectura modular (chiplets)</li>
+                </ul>
+            </div>
+
+            <div class="foda-card foda-o">
+                <h4><i class="fas fa-arrow-up"></i> Oportunidades</h4>
+                <ul>
+                    <li><i class="fas fa-check"></i> Mercado IA en auge ($74.1B para 2027)</li>
+                    <li><i class="fas fa-check"></i> Expansión en Data Centers</li>
+                    <li><i class="fas fa-check"></i> Sector automotriz emergente ($93.7B 2030)</li>
+                    <li><i class="fas fa-check"></i> Demanda de eficiencia energética</li>
+                    <li><i class="fas fa-check"></i> Edge Computing en crecimiento</li>
+                </ul>
+            </div>
+
+            <div class="foda-card foda-d">
+                <h4><i class="fas fa-exclamation"></i> Debilidades</h4>
+                <ul>
+                    <li><i class="fas fa-times"></i> Dependencia crítica de TSMC</li>
+                    <li><i class="fas fa-times"></i> Menor cuota de mercado que Intel (CPU)</li>
+                    <li><i class="fas fa-times"></i> Ecosistema ROCm menos consolidado</li>
+                    <li><i class="fas fa-times"></i> Menor poder de negociación vs Big Tech</li>
+                    <li><i class="fas fa-times"></i> Ciertos productos con consumo alto</li>
+                </ul>
+            </div>
+
+            <div class="foda-card foda-a">
+                <h4><i class="fas fa-warning"></i> Amenazas</h4>
+                <ul>
+                    <li><i class="fas fa-times"></i> Competencia intensa (Intel, NVIDIA)</li>
+                    <li><i class="fas fa-times"></i> Riesgo de recesión económica</li>
+                    <li><i class="fas fa-times"></i> Tensiones geopolíticas EE.UU.-China</li>
+                    <li><i class="fas fa-times"></i> Escasez de capacidad en foundries</li>
+                    <li><i class="fas fa-times"></i> Cambios tecnológicos acelerados</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <section id="control" class="section-bg-light">
+        <div class="section-title">
+            <h2><i class="fas fa-chart-line"></i> Control y Monitoreo de Desempeño</h2>
+        </div>
+
+        <p style="text-align: center; color: var(--color-text-light); margin-bottom: 2em;">Sistema de Indicadores Clave de Desempeño (KPIs) para 2025</p>
+
+        <div class="dashboard">
+            <div class="chart-container">
+                <h4>Ingresos Trimestrales (M$)</h4>
+                <canvas id="chartIngresos"></canvas>
+            </div>
+            <div class="chart-container">
+                <h4>Cuota de Mercado (%)</h4>
+                <canvas id="chartCuota"></canvas>
+            </div>
+            <div class="chart-container">
+                <h4>Satisfacción del Cliente</h4>
+                <canvas id="chartSatisfaccion"></canvas>
+            </div>
+        </div>
+
+        <h3 style="text-align: center; margin: 2em 0;">Métricas Clave de Control</h3>
+        <div class="kpi-metric">
+            <div class="metric-box">
+                <h5>ROI Inversión I+D</h5>
+                <div class="metric-value">145%</div>
+                <div class="metric-change"><i class="fas fa-arrow-up"></i> +12% vs año anterior</div>
+            </div>
+            <div class="metric-box">
+                <h5>Rotación de Personal</h5>
+                <div class="metric-value">8.5%</div>
+                <div class="metric-change"><i class="fas fa-arrow-down"></i> -2.1% mejora</div>
+            </div>
+            <div class="metric-box">
+                <h5>Defect Rate (ppm)</h5>
+                <div class="metric-value">28</div>
+                <div class="metric-change"><i class="fas fa-arrow-down"></i> -30% reducción</div>
+            </div>
+            <div class="metric-box">
+                <h5>Time-to-Market</h5>
+                <div class="metric-value">18 meses</div>
+                <div class="metric-change"><i class="fas fa-arrow-down"></i> -6 meses optimización</div>
+            </div>
+            <div class="metric-box">
+                <h5>Retención Talentos</h5>
+                <div class="metric-value">92%</div>
+                <div class="metric-change"><i class="fas fa-arrow-up"></i> +5% mejora</div>
+            </div>
+            <div class="metric-box">
+                <h5>Sustentabilidad</h5>
+                <div class="metric-value">35%</div>
+                <div class="metric-change"><i class="fas fa-arrow-up"></i> Reducción CO2</div>
+            </div>
+        </div>
+
+        <h3 style="text-align: center; margin: 2em 0; border-top: 2px solid var(--color-primary); padding-top: 1.5em;">Sistema de Control Operativo</h3>
+        <div class="cards-grid">
+            <div class="card">
+                <h4><i class="fas fa-database"></i> ERP SAP</h4>
+                <p>Sistema integrado de gestión que monitorea finanzas, supply chain, RRHH y operaciones en tiempo real.</p>
+            </div>
+            <div class="card">
+                <h4><i class="fas fa-chart-bar"></i> Business Intelligence</h4>
+                <p>Dashboards con Tableau y Power BI que visualizan KPIs, tendencias y alertas de desempeño.</p>
+            </div>
+            <div class="card">
+                <h4><i class="fas fa-tasks"></i> PLM (Product Lifecycle)</h4>
+                <p>Gestión del ciclo de vida completo del producto, desde concepto hasta fin de vida.</p>
+            </div>
+            <div class="card">
+                <h4><i class="fas fa-check-double"></i> Auditoría Interna</h4>
+                <p>Revisiones periódicas de procesos, compliance y adherencia a estándares ISO 9001.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="galeria" class="section-bg-dark">
+        <div class="section-title">
+            <h2><i class="fas fa-images"></i> Galería de Recursos</h2>
+        </div>
+
+        <div class="gallery">
+            <div class="gallery-item">
+                <img src="https://images.unsplash.com/photo-1517694712202-14dd9538aa97?auto=format&fit=crop&w=500&h=500" alt="Equipo Trabajando">
+                <div class="gallery-overlay">
+                    <i class="fas fa-expand"></i>
+                </div>
+            </div>
+            <div class="gallery-item">
+                <img src="https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&fit=crop&w=500&h=500" alt="Innovación">
+                <div class="gallery-overlay">
+                    <i class="fas fa-expand"></i>
+                </div>
+            </div>
+            <div class="gallery-item">
+                <img src="https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&fit=crop&w=500&h=500" alt="Tecnología">
+                <div class="gallery-overlay">
+                    <i class="fas fa-expand"></i>
+                </div>
+            </div>
+            <div class="gallery-item">
+                <img src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=500&h=500" alt="Data Center">
+                <div class="gallery-overlay">
+                    <i class="fas fa-expand"></i>
+                </div>
+            </div>
+            <div class="gallery-item">
+                <img src="https://images.unsplash.com/photo-1537432376769-00f5c814b51d?auto=format&fit=crop&w=500&h=500" alt="Semiconductores">
+                <div class="gallery-overlay">
+                    <i class="fas fa-expand"></i>
+                </div>
+            </div>
+            <div class="gallery-item">
+                <img src="https://images.unsplash.com/photo-1517694712202-14dd9538aa97?auto=format&fit=crop&w=500&h=500" alt="Colaboración">
+                <div class="gallery-overlay">
+                    <i class="fas fa-expand"></i>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="creditos" class="section-bg-light">
+        <div class="section-title">
+            <h2><i class="fas fa-users"></i> Equipo de Desarrollo</h2>
+        </div>
+
+        <div class="team-grid">
+            <div class="team-member">
+                <div class="member-avatar">RC</div>
+                <div class="member-name">Rodrigo Castellanos Rodríguez</div>
+                <div class="member-role">Líder del Proyecto</div>
+                <div class="member-info">Ingeniería en Sistemas Computacionales<br>L25300767@villahermosa.tecnm.mx</div>
+            </div>
+            <div class="team-member">
+                <div class="member-avatar">JI</div>
+                <div class="member-name">Jeshua Ivanovich Bautista Hernández</div>
+                <div class="member-role">Análisis FODA y Control</div>
+                <div class="member-info">Ingeniería en Sistemas Computacionales<br>L25300761@villahermosa.tecnm.mx</div>
+            </div>
+            <div class="team-member">
+                <div class="member-avatar">DA</div>
+                <div class="member-name">Diego Antonio Pérez Alejandro</div>
+                <div class="member-role">Organización y Dirección</div>
+                <div class="member-info">Ingeniería en Sistemas Computacionales<br>L25300878@villahermosa.tecnm.mx</div>
+            </div>
+            <div class="team-member">
+                <div class="member-avatar">CD</div>
+                <div class="member-name">Carlos David Cupido de Dios</div>
+                <div class="member-role">Documentación</div>
+                <div class="member-info">Ingeniería en Sistemas Computacionales<br>L25300776@villahermosa.tecnm.mx</div>
+            </div>
+            <div class="team-member">
+                <div class="member-avatar">CO</div>
+                <div class="member-name">Cristian Omar Contreras Pérez</div>
+                <div class="member-role">Planeación Estratégica</div>
+                <div class="member-info">Ingeniería en Sistemas Computacionales<br>L25301254@villahermosa.tecnm.mx</div>
+            </div>
+            <div class="team-member">
+                <div class="member-avatar">CM</div>
+                <div class="member-name">Carlos Manuel Olan Zapata</div>
+                <div class="member-role">Análisis de KPIs</div>
+                <div class="member-info">Ingeniería en Sistemas Computacionales<br>L25300878@villahermosa.tecnm.mx</div>
+            </div>
+            <div class="team-member">
+                <div class="member-avatar">JD</div>
+                <div class="member-name">José de los Santos Dionicio Córdova</div>
+                <div class="member-role">Diseño Web y Frontend</div>
+                <div class="member-info">Ingeniería en Sistemas Computacionales<br>L25300788@villahermosa.tecnm.mx</div>
+            </div>
+            <div class="team-member">
+                <div class="member-avatar">AR</div>
+                <div class="member-name">Ángel de Jesús Ramírez Rodríguez</div>
+                <div class="member-role">Testing y QA</div>
+                <div class="member-info">Ingeniería en Sistemas Computacionales<br>L25300899@villahermosa.tecnm.mx</div>
+            </div>
+        </div>
+
+        <div style="background: white; padding: 2em; border-radius: 8px; border-left: 5px solid var(--color-primary); margin-top: 3em; border: 1px solid var(--color-border);">
+            <h3 style="color: var(--color-primary); margin-bottom: 1em;">Información del Proyecto</h3>
+            <ul style="list-style: none; padding: 0; color: var(--color-text);">
+                <li style="margin: 0.5em 0;"><strong>Institución:</strong> Instituto Tecnológico Nacional de México - Campus Villahermosa</li>
+                <li style="margin: 0.5em 0;"><strong>Carrera:</strong> Ingeniería en Sistemas Computacionales</li>
+                <li style="margin: 0.5em 0;"><strong>Asignatura:</strong> Taller de Administración</li>
+                <li style="margin: 0.5em 0;"><strong>Docente:</strong> Tila del Carmen González Reyes</li>
+                <li style="margin: 0.5em 0;"><strong>Período:</strong> Noviembre 2025</li>
+                <li style="margin: 0.5em 0;"><strong>Valor en Calificación:</strong> 20% del total</li>
+                <li style="margin: 0.5em 0;"><strong>Tipo de Entrega:</strong> Sitio Web Funcional + Documento de Presentación</li>
+            </ul>
+        </div>
+
+        <div style="background: #f8f9fa; padding: 2em; border-radius: 8px; margin-top: 2em; text-align: center; border: 1px solid var(--color-border);">
+            <h4 style="color: var(--color-text-dark); margin-bottom: 1em;">Tecnologías Utilizadas</h4>
+            <div style="display: flex; justify-content: center; gap: 2em; flex-wrap: wrap;">
+                <div>
+                    <i class="fab fa-html5" style="font-size: 2.5em; color: #ff6b6b;"></i>
+                    <p style="color: var(--color-text);">HTML5</p>
+                </div>
+                <div>
+                    <i class="fab fa-css3-alt" style="font-size: 2.5em; color: #339af0;"></i>
+                    <p style="color: var(--color-text);">CSS3</p>
+                </div>
+                <div>
+                    <i class="fab fa-js-square" style="font-size: 2.5em; color: #ffd700;"></i>
+                    <p style="color: var(--color-text);">JavaScript</p>
+                </div>
+                <div>
+                    <i class="fas fa-chart-line" style="font-size: 2.5em; color: #ed1c24;"></i>
+                    <p style="color: var(--color-text);">Chart.js</p>
+                </div>
+                <div>
+                    <i class="fab fa-font-awesome-flag" style="font-size: 2.5em; color: #00a86b;"></i>
+                    <p style="color: var(--color-text);">FontAwesome</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h4>AMD JaguareS - Proyecto Integrador</h4>
+                <p>Administración Empresarial Moderna | Proceso Administrativo Aplicado</p>
+            </div>
+            <div class="footer-section">
+                <p>&copy; 2025 Instituto Tecnológico Nacional de México - Campus Villahermosa</p>
+                <p>Carrera: Ingeniería en Sistemas Computacionales | Asignatura: Taller de Administración</p>
+            </div>
+            <div class="footer-section">
+                <p>Diseño y Desarrollo: Equipo Multidisciplinario de Estudiantes</p>
+                <p>Docente: Tila del Carmen González Reyes</p>
+            </div>
+        </div>
+    </footer>
+
+    <div id="areaModal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn" onclick="closeAreaModal()">&times;</span>
+            <h2 id="modalTitle"></h2>
+            <p id="modalContent"></p>
+        </div>
+    </div>
+
+    <script>
+        // Configuración global para colores claros
+        Chart.defaults.color = '#333333';
+        Chart.defaults.borderColor = '#e0e0e0';
+
+        // Gráfico 1: Ingresos Trimestrales
+        const ctxIngresos = document.getElementById('chartIngresos').getContext('2d');
+        new Chart(ctxIngresos, {
+            type: 'line',
+            data: {
+                labels: ['Q1', 'Q2', 'Q3', 'Q4'],
+                datasets: [{
+                    label: 'Ingresos (M$)',
+                    data: [5200, 5600, 5800, 6100],
+                    borderColor: '#b91d47',
+                    backgroundColor: 'rgba(185, 29, 71, 0.1)',
+                    borderWidth: 3,
+                    tension: 0.4,
+                    fill: true,
+                    pointBackgroundColor: '#ffffff',
+                    pointBorderColor: '#b91d47',
+                    pointRadius: 6
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: { display: false }
+                },
+                scales: {
+                    y: { ticks: { color: '#666' }, grid: { color: '#e0e0e0' } },
+                    x: { ticks: { color: '#666' }, grid: { display: false } }
+                }
+            }
+        });
+
+        // Gráfico 2: Cuota de Mercado
+        const ctxCuota = document.getElementById('chartCuota').getContext('2d');
+        new Chart(ctxCuota, {
+            type: 'doughnut',
+            data: {
+                labels: ['AMD', 'Intel', 'Otros'],
+                datasets: [{
+                    data: [24.6, 62.5, 12.9],
+                    backgroundColor: ['#b91d47', '#2c3e50', '#95a5a6'],
+                    borderColor: '#ffffff',
+                    borderWidth: 2
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: { labels: { color: '#666' } }
+                }
+            }
+        });
+
+        // Gráfico 3: Satisfacción del Cliente
+        const ctxSatisfaccion = document.getElementById('chartSatisfaccion').getContext('2d');
+        new Chart(ctxSatisfaccion, {
+            type: 'bar',
+            data: {
+                labels: ['Producto', 'Soporte', 'Precio', 'Innovación'],
+                datasets: [{
+                    label: 'Satisfacción (%)',
+                    data: [92, 88, 75, 95],
+                    backgroundColor: ['#2c3e50', '#b91d47', '#f39c12', '#27ae60'],
+                    borderRadius: 8
+                }]
+            },
+            options: {
+                indexAxis: 'y',
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: { display: false }
+                },
+                scales: {
+                    x: { max: 100, ticks: { color: '#666' }, grid: { color: '#e0e0e0' } },
+                    y: { ticks: { color: '#666' }, grid: { display: false } }
+                }
+            }
+        });
+    </script>
+
+    <script>
+        // Menú hamburguesa
+        const menuToggle = document.getElementById('menuToggle');
+        const navMenu = document.getElementById('navMenu');
+
+        menuToggle.addEventListener('click', () => {
+            navMenu.classList.toggle('active');
+        });
+
+        navMenu.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', () => {
+                navMenu.classList.remove('active');
+            });
+        });
+
+        // Tabs
+        function openTab(evt, tabName) {
+            const tabContents = document.querySelectorAll('.tab-content');
+            tabContents.forEach(tab => tab.classList.remove('active'));
+            
+            const tabBtns = document.querySelectorAll('.tab-btn');
+            tabBtns.forEach(btn => btn.classList.remove('active'));
+            
+            document.getElementById(tabName).classList.add('active');
+            evt.currentTarget.classList.add('active');
+        }
+
+        // Modales de áreas
+        const areaInfo = {
+            id_area: {
+                title: 'I+D & Innovación',
+                content: 'Área dedicada al diseño de nuevas arquitecturas de semiconductores (Zen, RDNA, CDNA). Responsables: Dr. Jim Keller (SVP), Arquitectos Senior. Presupuesto Anual: $250M. Funciones: Investigación, diseño, validación técnica, colaboración científica.'
+            },
+            ops_area: {
+                title: 'Operaciones',
+                content: 'Gestión de supply chain, coordinación con foundries (TSMC), logística global y control de calidad. Responsables: John Park (VP Operaciones). Presupuesto Anual: $200M. Funciones: Manufactura, distribución, logística, ISO 9001.'
+            },
+            fin_area: {
+                title: 'Finanzas',
+                content: 'Gestión financiera integral, presupuestos, inversión, reportes al accionista. Responsables: CFO. Presupuesto Anual: $150M (infraestructura). Funciones: Análisis ROI, impuestos, treasury, auditoría interna.'
+            },
+            mrkt_area: {
+                title: 'Marketing & Ventas',
+                content: 'Posicionamiento de marca, campañas de marketing, relaciones con clientes clave. Responsables: VP Marketing. Presupuesto Anual: $80M. Funciones: Branding, comunicación, publicidad digital, eventos, relaciones públicas.'
+            },
+            rh_area: {
+                title: 'Recursos Humanos',
+                content: 'Atracción y retención de talento, capacitación, cultura organizacional, bienestar. Responsables: Director RRHH. Presupuesto Anual: $120M. Funciones: Reclutamiento, desarrollo, compensación, salud ocupacional.'
+            },
+            legal_area: {
+                title: 'Legal & Compliance',
+                content: 'Cumplimiento regulatorio, contratos, protección de IP, ética empresarial. Responsables: General Counsel. Presupuesto Anual: $50M. Funciones: Contratos, patentes, cumplimiento legal, sostenibilidad.'
+            }
+        };
+
+        function openAreaModal(areaId) {
+            const modal = document.getElementById('areaModal');
+            const info = areaInfo[areaId];
+            document.getElementById('modalTitle').textContent = info.title;
+            document.getElementById('modalContent').textContent = info.content;
+            modal.style.display = 'block';
+        }
+
+        function closeAreaModal() {
+            document.getElementById('areaModal').style.display = 'none';
+        }
+
+        window.onclick = function(event) {
+            const modal = document.getElementById('areaModal');
+            if (event.target == modal) {
+                modal.style.display = 'none';
+            }
+        };
+
+        // Scroll suave
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth' });
+                }
+            });
+        });
+
+        // Animaciones al scroll
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -100px 0px'
+        };
+
+        const observer = new IntersectionObserver(function(entries) {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('section').forEach(section => {
+            section.style.opacity = '0';
+            section.style.transform = 'translateY(20px)';
+            section.style.transition = 'all 0.6s ease';
+            observer.observe(section);
+        });
+    </script>
+</body>
+</html>
